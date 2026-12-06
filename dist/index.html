@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Xử lý logo Gemini trên video ngay trong trình duyệt và xuất MP4 với khung hình gốc.">
+<title>Xóa logo video</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="shell top-inner"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand">Xóa logo video</span><span class="privacy">Xử lý trên thiết bị</span></div></header>
+<main class="shell">
+<section class="intro"><h1>Xóa logo <span>Gemini</span> khỏi video</h1><p>Chọn vùng logo, phục hồi phần nền và tải MP4 với kích thước khung hình gốc.</p></section>
+<div class="workspace">
+  <section class="panel player" aria-labelledby="preview-title">
+    <div class="panel-title"><h2 id="preview-title">Video gốc</h2><span id="metadata"></span></div>
+    <label class="upload" id="drop" for="file"><span class="upload-icon" aria-hidden="true">＋</span><strong>Chọn video MP4</strong><span>Kéo thả video vào đây hoặc bấm để chọn</span><span class="button upload-button">Chọn tệp</span><input id="file" type="file" accept=".mp4,video/mp4"></label>
+    <div id="editor" hidden>
+      <div id="stage"><canvas id="preview" aria-label="Khung hình video"></canvas><button type="button" id="position" aria-label="Bấm để đặt tâm vùng logo"></button><div id="region" aria-hidden="true"></div></div>
+      <div class="scrubber"><input type="range" id="time" min="0" max="1" value="0" step="0.01" aria-label="Thời điểm khung hình"><output id="clock" for="time">0:00</output></div>
+      <div class="file-row"><span id="filename"></span><button type="button" class="text-button" id="replace">Đổi video</button></div>
+    </div>
+  </section>
+  <section class="panel settings" aria-labelledby="settings-title">
+    <div class="panel-title"><h2 id="settings-title">Thiết lập xử lý</h2></div>
+    <fieldset id="settings" disabled>
+      <div class="field"><label for="width">Kích thước vùng logo</label><div class="range-row"><input type="range" id="width" min="12" max="200" value="72" aria-describedby="size-help"><output id="size" for="width">72 px</output></div><small id="size-help">Bấm vào tâm logo trên khung hình, rồi chỉnh vùng chọn sao cho vừa biểu tượng.</small></div>
+      <div class="field reference"><strong>Khung mẫu</strong><output id="reference">0:00</output><button type="button" class="text-button" id="set-reference">Dùng khung hình đang xem</button><small>Chọn lúc logo nằm trên nền phẳng để phục hồi chính xác hơn.</small></div>
+      <button type="button" id="reset" class="text-button reset">Đặt lại vùng logo</button>
+      <button type="button" id="process" class="button primary">Xử lý video</button>
+    </fieldset>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <p id="status" role="status" aria-live="polite"></p>
+    <a id="download" class="button primary" hidden>Tải MP4</a>
+  </section>
+</div>
+<section id="result" class="panel result" hidden><div class="panel-title"><h2>Video đã xử lý</h2></div><video id="output-player" controls playsinline></video></section>
+<footer>Logo bán trong suốt, cố định trong khung hình · MP4 có âm thanh AAC</footer>
+</main>
+</body></html>
